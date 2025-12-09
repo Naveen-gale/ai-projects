@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Important Question Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Important Question Finder</h1>
+    <p>Upload your question-bank PDF. The AI will pick the most important questions.</p>
+
+  <form action="/result" method="POST" enctype="multipart/form-data">
+  <label>Select PDF:</label>
+  <input type="file" name="pdf" accept="application/pdf" required />
+
+  <label>How many questions? (1-50 only)</label>
+  <input type="number" name="num_questions" placeholder="50" />
+
+  <button type="submit">Find Important Questions</button>
+</form>
+
+
+
+    <div id="status"></div>
+
+    
+    <pre id="result"></pre>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

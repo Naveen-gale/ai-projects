@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyzing PDF...</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='loader.css') }}">
+
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="center" id="loading-section">
+    <div class="loader"></div>
+    <h1 class="loading-text">Analyzing PDF... Please Wait</h1>
+  </div>
+
+  <!-- RESULT BOX -->
+  <div class="result-box" id="result-box" style="display:none;">
+
+    <!-- DOWNLOAD BUTTON -->
+    <button class="downlod-btn" onclick="downloadText()">Download</button>
+
+    <h1>📌 Important Questions</h1>
+    <pre id="result"></pre>
+  </div>
+
+
+  <!-- FETCH LOGIC -->
+  <script>
+    fetch("/api/important-questions", { method: "POST" })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("loading-section").style.display = "none";
+
+        const box = document.getElementById("result-box");
+        box.style.display = "block";
+
+        document.getElementById("result").textContent = data.important_questions;
+      })
+      .catch(err => {
+        document.getElementById("loading-section").style.display = "none";
+        const box = document.getElementById("result-box");
+        box.style.display = "block";
+
+        const r = document.getElementById("result");
+        r.style.color = "#ff4444";
+        r.textContent = "Error fetching data: " + err;
+      });
+
+
+    /* DOWNLOAD BUTTON FUNCTION */
+    function downloadText() {
+      const text = document.getElementById("result").textContent;
+      const blob = new Blob([text], { type: "text/plain" });
+      const link = document.createElement("a");
+
+      link.href = URL.createObjectURL(blob);
+      link.download = "important_questions.txt";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+  </script>
+
+</body>
+</html>

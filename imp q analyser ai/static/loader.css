@@ -1,0 +1,124 @@
+/* ========================= GLOBAL ========================= */
+body {
+  background-color: #000;
+  color: #fff;
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ========================= CENTER LOADING ========================= */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  text-align: center;
+}
+
+.loader {
+  border: 8px solid #333;
+  border-top: 8px solid #0aff0a;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0aff0a;
+  letter-spacing: 1px;
+}
+
+/* ========================= RESULT BOX ========================= */
+.result-box {
+  width: 90%;
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+  border-radius: 12px;
+  background-color: #111;
+  border: 1px solid #333;
+  box-shadow: 0 4px 20px rgba(0, 255, 0, 0.05);
+  animation: fadeIn 0.5s ease-in-out;
+
+  position: relative; /* REQUIRED for download button */
+}
+
+.result-box h1 {
+  margin-top: 0;
+  color: #0aff0a;
+  font-size: 28px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+/* GENERATED TEXT */
+#result {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #e8e8e8;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* DOWNLOAD BUTTON */
+.downlod-btn {
+  display: inline-block;
+  margin-top: 15px;
+  margin-bottom: 20px;
+
+  background: #0aff0a;
+  color: #000;
+  border: none;
+  padding: 12px 26px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+
+  box-shadow: 0 0 12px rgba(0,255,0,0.3);
+  transition: 0.25s ease;
+}
+
+.downlod-btn:hover {
+  background: #19ff19;
+  box-shadow: 0 0 15px rgba(0,255,0,0.5);
+  transform: translateY(-1px);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .result-box {
+    padding: 20px;
+    width: 95%;
+  }
+
+  .result-box h1 {
+    font-size: 22px;
+  }
+
+  #result {
+    font-size: 16px;
+  }
+}
